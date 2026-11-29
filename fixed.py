@@ -9,7 +9,7 @@ import sys
 """
 Usage:
 
-    python3 main.py
+    python3 fixed.py
 """
 
 # Fixed launch angle
@@ -22,7 +22,7 @@ gravity = 10
 
 velocities = []
 
-for velocity in range(5, 105, 5):
+for velocity in range(1, 11, 1):
     velocities.append(velocity)
 
 # Changing spaceship radius

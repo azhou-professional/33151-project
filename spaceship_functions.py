@@ -27,7 +27,7 @@ def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, ini
 
     v = initial_velocity
     theta = initial_angle
-    v_x = v * math.cos(theta)
+    v_x = v * math.cos(theta) + (artificial_gravity_acceleration * spaceship_radius)**0.5
     v_y = v * math.sin(theta)
 
     R = spaceship_radius
