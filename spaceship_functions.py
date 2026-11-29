@@ -56,7 +56,9 @@ def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, ini
     angle = math.asin(d / (2 * (x**2 + y**2)**0.5))
     if angle < 0:
         angle += math.pi
-    beta = 2 * angle
+    #beta = 2 * angle
+
+    beta = math.atan2(y, x) + math.pi/2
 
     #print(x, y)
         
