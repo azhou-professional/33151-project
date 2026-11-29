@@ -98,11 +98,27 @@ ad.set_zlabel("Distance")
 ah.set_zlabel("Height")
 at.set_zlabel("Time")
 
+dd.set_title("Difference in distance traveled, absolute difference of spaceship trajectory")
+dh.set_title("Difference in maximum height, absolute difference of spaceship trajectory")
+dt.set_title("Difference in airtime, absolute difference of spaceship trajectory")
+
+dd.set_zlabel("Distance")
+dh.set_zlabel("Height")
+dt.set_zlabel("Time")
+
+pd.set_title("Fractional difference in distance traveled, spaceship deviation")
+ph.set_title("Fractional difference in maximum height, spaceship deviation")
+pt.set_title("Fractional difference in airtime, spaceship deviation")
+
+ad.set_zlabel("Distance")
+ah.set_zlabel("Height")
+at.set_zlabel("Time")
+
 dot_alpha = 0.5
 
 # Pure data
 ad.scatter(store_radius, store_initial_velocity, store_planet_distance, color="green", label="Planetary", marker="o", alpha=dot_alpha)
-ad.scatter(store_radius, store_initial_velocity, store_spaceship_distance, color="blue", label="Spaceship", marker="o", alpha=dot_alpha)
+ad.scatter(store_radius, store_initial_velocity, store_spaceship_arcd, color="blue", label="Spaceship", marker="o", alpha=dot_alpha)
 
 ah.scatter(store_radius, store_initial_velocity, store_planet_height, color="green", label="Planetary", marker="o", alpha=dot_alpha)
 ah.scatter(store_radius, store_initial_velocity, store_spaceship_height, color="blue", label="Spaceship", marker="o", alpha=dot_alpha)
@@ -127,7 +143,7 @@ for trial in range(len(store_spaceship_height)):
 
     store_percent_height.append(delta_h / store_planet_height[trial])
     
-    delta_d = store_spaceship_distance[trial] - store_planet_distance[trial]
+    delta_d = store_spaceship_arcd[trial] - store_planet_distance[trial]
     store_difference_distance.append(delta_d)
 
     store_percent_distance.append(delta_d / store_planet_distance[trial])
