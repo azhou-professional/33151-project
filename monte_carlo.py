@@ -19,6 +19,7 @@ runs = int(sys.argv[1])
 min_speed = float(sys.argv[2])
 max_speed = float(sys.argv[3])
 min_angle = float(sys.argv[4]) * math.pi / 180
+min_angle_degree = float(sys.argv[4])
 max_angle = float(sys.argv[5]) * math.pi / 180
 min_radius = float(sys.argv[6])
 max_radius = float(sys.argv[7])
@@ -90,6 +91,10 @@ for item in [ad, ah, at, dd, dh, dt, pd, ph, pt]:
     item.set_xlabel("Station Radius")
     item.set_ylabel("Launch Velocity")
 
+    #item.view_init(elev=30, azim=120)
+
+plt.suptitle(f"Projectile Trajectory, speed={min_speed}, angle={min_angle_degree}", size="x-large")
+
 ad.set_title("Distance traveled by object")
 ah.set_title("Maximum height of object")
 at.set_title("Airtime")
@@ -110,21 +115,21 @@ pd.set_title("Fractional difference in distance traveled, spaceship deviation")
 ph.set_title("Fractional difference in maximum height, spaceship deviation")
 pt.set_title("Fractional difference in airtime, spaceship deviation")
 
-ad.set_zlabel("Distance")
-ah.set_zlabel("Height")
-at.set_zlabel("Time")
+pd.set_zlabel("Distance")
+ph.set_zlabel("Height")
+pt.set_zlabel("Time")
 
-dot_alpha = 0.5
+dot_alpha = 0.2
 
 # Pure data
-ad.scatter(store_radius, store_initial_velocity, store_planet_distance, color="green", label="Planetary", marker="o", alpha=dot_alpha)
-ad.scatter(store_radius, store_initial_velocity, store_spaceship_arcd, color="blue", label="Spaceship", marker="o", alpha=dot_alpha)
+ad.scatter(store_radius, store_initial_velocity, store_planet_distance, color="green", label="Planetary", marker=".", alpha=dot_alpha)
+ad.scatter(store_radius, store_initial_velocity, store_spaceship_arcd, color="blue", label="Spaceship", marker=".", alpha=dot_alpha)
 
-ah.scatter(store_radius, store_initial_velocity, store_planet_height, color="green", label="Planetary", marker="o", alpha=dot_alpha)
-ah.scatter(store_radius, store_initial_velocity, store_spaceship_height, color="blue", label="Spaceship", marker="o", alpha=dot_alpha)
+ah.scatter(store_radius, store_initial_velocity, store_planet_height, color="green", label="Planetary", marker=".", alpha=dot_alpha)
+ah.scatter(store_radius, store_initial_velocity, store_spaceship_height, color="blue", label="Spaceship", marker=".", alpha=dot_alpha)
 
-at.scatter(store_radius, store_initial_velocity, store_planet_airtime, color="green", label="Planetary", marker="o", alpha=dot_alpha)
-at.scatter(store_radius, store_initial_velocity, store_spaceship_airtime, color="blue", label="Spaceship", marker="o", alpha=dot_alpha)
+at.scatter(store_radius, store_initial_velocity, store_planet_airtime, color="green", label="Planetary", marker=".", alpha=dot_alpha)
+at.scatter(store_radius, store_initial_velocity, store_spaceship_airtime, color="blue", label="Spaceship", marker=".", alpha=dot_alpha)
 
 # Processed data
 
@@ -153,22 +158,25 @@ for trial in range(len(store_spaceship_height)):
 
     store_percent_airtime.append(delta_t / store_planet_airtime[trial])
 
-dd.scatter(store_radius, store_initial_velocity, store_difference_distance, color="black", label="delta", marker="o", alpha=dot_alpha)
 
-dh.scatter(store_radius, store_initial_velocity, store_difference_height, color="black", label="delta", marker="o", alpha=dot_alpha)
+dd.scatter(store_radius, store_initial_velocity, store_difference_distance, color="black", label="delta", marker=".", alpha=dot_alpha)
 
-dt.scatter(store_radius, store_initial_velocity, store_difference_airtime, color="black", label="delta", marker="o", alpha=dot_alpha)
+dh.scatter(store_radius, store_initial_velocity, store_difference_height, color="black", label="delta", marker=".", alpha=dot_alpha)
 
-pd.scatter(store_radius, store_initial_velocity, store_percent_distance, color="black", label="delta", marker="o", alpha=dot_alpha)
+dt.scatter(store_radius, store_initial_velocity, store_difference_airtime, color="black", label="delta", marker=".", alpha=dot_alpha)
 
-ph.scatter(store_radius, store_initial_velocity, store_percent_height, color="black", label="delta", marker="o", alpha=dot_alpha)
+pd.scatter(store_radius, store_initial_velocity, store_percent_distance, color="black", label="delta", marker=".", alpha=dot_alpha)
 
-pt.scatter(store_radius, store_initial_velocity, store_percent_airtime, color="black", label="delta", marker="o", alpha=dot_alpha)
+ph.scatter(store_radius, store_initial_velocity, store_percent_height, color="black", label="delta", marker=".", alpha=dot_alpha)
+
+pt.scatter(store_radius, store_initial_velocity, store_percent_airtime, color="black", label="delta", marker=".", alpha=dot_alpha)
 
 
 
 
 at.legend()
+dt.legend()
+pt.legend()
 
 plt.show()
 
