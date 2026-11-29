@@ -90,8 +90,10 @@ fig, [[ad, ah, at], [dd, dh, dt], [pd, ph, pt]] = plt.subplots(3, 3, subplot_kw=
 for item in [ad, ah, at, dd, dh, dt, pd, ph, pt]:
     item.set_xlabel("Station Radius")
     item.set_ylabel("Launch Velocity")
-
-    #item.view_init(elev=30, azim=120)
+    if item in [ad, dd, pd]:
+        item.view_init()
+    else:
+        item.view_init(elev=30, azim=120)
 
 plt.suptitle(f"Projectile Trajectory, speed={min_speed}, angle={min_angle_degree}", size="x-large")
 
