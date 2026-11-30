@@ -5,6 +5,9 @@ Authors:
 - Sophia Liu
 - Acchs Zhou
 
+## Check out the video!
+[![Simulation Renders]](https://acchs.me/candle/CMUPublic/33-151_Simulation_Video.mp4)
+
 ## How do I run it?
 
 1. Installing dependencies
