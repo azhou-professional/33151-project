@@ -15,7 +15,7 @@ my_font = pygame.font.SysFont("iosevkatermnerdfontmono", 20, bold=True)
 # Parameters
 ####
 
-if sys.argv[3] == None:
+if len(sys.argv) < 3:
     raise ValueError("Usage: python3 visual.py VELOCITY ANGLE RADIUS")
 
 g = 9.81

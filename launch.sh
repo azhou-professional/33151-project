@@ -9,7 +9,7 @@ radii="100 1000 10000"
 for angle in $angles; do
 	for velocity in $velocities; do
 		for radius in $radii; do
-			echo python3 visual.py $angle $velocity $radius
+			python3 visual.py $velocity $angle $radius
 		done
 	done
 done
