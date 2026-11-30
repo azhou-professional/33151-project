@@ -121,7 +121,7 @@ pd.set_zlabel("Distance")
 ph.set_zlabel("Height")
 pt.set_zlabel("Time")
 
-dot_alpha = 0.2
+dot_alpha = 0.5
 
 # Pure data
 ad.scatter(store_radius, store_initial_velocity, store_planet_distance, color="green", label="Planetary", marker=".", alpha=dot_alpha)

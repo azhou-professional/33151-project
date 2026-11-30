@@ -1,7 +1,7 @@
 import math
 
 
-def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, initial_angle, spaceship_radius):
+def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, initial_angle, spaceship_radius, visual=False, dt=0.001):
     """
     This simulates one launch of an object in artificial gravity.
 
@@ -19,11 +19,25 @@ def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, ini
     - Object_angle_change (beta) <measured as angle between final and initial position of the object>
     """
 
-    dt = 0.001
+    #dt = 0.001
 
     t = 0.0
     x = 0.0
     y = -1 * spaceship_radius
+
+    x_list = [x]
+    y_list = [y]
+    t_list = [t]
+
+    x_i_list = [x]
+    y_i_list = [y]
+
+    beta_i = math.atan2(y, x) + math.pi/2
+    r_i = (x**2 + y**2)**0.5
+
+    alpha_list = [0]
+    beta_list = [beta_i]
+    r_i_list = [r_i]
 
     v = initial_velocity
     theta = initial_angle
@@ -45,6 +59,22 @@ def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, ini
         x += v_x * dt
         y += v_y * dt
 
+        x_list.append(x)
+        y_list.append(y)
+        t_list.append(t)
+
+        alpha_i = omega * t - math.pi/2
+        x_i_list.append(R * math.cos(alpha_i))
+        y_i_list.append(R * math.sin(alpha_i))
+
+        beta_i = math.atan2(y, x) + math.pi/2
+        r_i = (x**2 + y**2)**0.5
+
+        beta_list.append(beta_i)
+        r_i_list.append(r_i)
+
+        alpha_list.append(alpha_i)
+
         r = (x**2 + y**2)**0.5
 
         h = R - r
@@ -61,5 +91,9 @@ def launch_ball_spaceship(artificial_gravity_acceleration, initial_velocity, ini
     beta = math.atan2(y, x) + math.pi/2
 
     #print(x, y)
+
+    if visual == True:
+        #print(t_list)
+        return x_list, y_list, t_list, x_i_list, y_i_list, beta_list, r_i_list, alpha_list
         
     return d, max_h, t, alpha, beta
