@@ -13,6 +13,12 @@ Usage:
     python3 monte_carlo.py RUNS MIN_SPEED MAX_SPEED MIN_ANGLE MAX_ANGLE (degrees) MIN_RADIUS MAX_RADIUS ACCELERATION
 """
 
+if len(sys.argv) < 8:
+    raise ValueError("""
+Usage:
+    python3 monte_carlo.py RUNS MIN_SPEED MAX_SPEED MIN_ANGLE MAX_ANGLE (degrees) MIN_RADIUS MAX_RADIUS ACCELERATION
+""")
+
 
 
 runs = int(sys.argv[1])

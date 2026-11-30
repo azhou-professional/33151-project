@@ -8,8 +8,9 @@ import planetary_functions
 import spaceship_functions
 
 pygame.font.init()
-print(pygame.font.get_fonts())
-my_font = pygame.font.SysFont("iosevkatermnerdfontmono", 20, bold=True)
+#print(pygame.font.get_fonts())
+#my_font = pygame.font.SysFont("iosevkatermnerdfontmono", 20, bold=True)
+my_font = pygame.font.SysFont("arial", 20, bold=True)
 
 ####
 # Parameters
