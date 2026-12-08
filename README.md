@@ -3,10 +3,14 @@
 Authors: 
 - Vicky Courtright-Lim
 - Sophia Liu
-- Acchs Zhou
+- Acchs Zhou ( acchara3@gmail.com )
 
 ## Check out the video!
 [Simulation Renders](https://acchs.me/candle/CMUPublic/33-151_Simulation_Video.mp4)
+
+## What is this project?
+
+This is our final project for Carnegie Mellon University's 33-151: Matter & Interactions I, the honors physics course for science majors. In this project, we simulated various mechanical motions within an rotational artificial gravity environment and compared the motion to a planetary gravity environment. The results demonstrated that as spaceship radius increases, the motion deviates less from a planetary environment. Furthermore, if the period or duration of the motion is much smaller than the rotational period of the spaceship, then the motion also deviates insignificantly from that within a planetary environment.
 
 ## How do I run it?
 
@@ -18,7 +22,7 @@ Note: You can install the Iosevka font pack and change the settings in visual.py
 2. Running the program
 Each program can be run separately
 
-Primary:
+Visualizing multiple runs:
 `./launch.sh`
 Beware: it takes a long time and renders a lot of videos
 
